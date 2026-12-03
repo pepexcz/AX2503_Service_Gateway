@@ -1,0 +1,19 @@
+<pyvcp>
+  <!-- Compact ASG diagnostic panel (diagnostics only). Untested in LinuxCNC. -->
+  <labelframe text="ASG">
+    <font>("Helvetica",9)</font>
+    <hbox>
+      <led><halpin>"comm"</halpin><size>10</size><on_color>"green"</on_color><off_color>"red"</off_color></led>
+      <label><text>"comm"</text></label>
+      <led><halpin>"all-ready"</halpin><size>10</size><on_color>"green"</on_color><off_color>"gray"</off_color></led>
+      <label><text>"ready"</text></label>
+    </hbox>
+    <hbox>
+      <label><text>"D5"</text></label>
+      <led><halpin>"d5-active"</halpin><size>10</size><on_color>"green"</on_color><off_color>"gray"</off_color></led>
+      <label><text>"act"</text></label>
+      <led><halpin>"d5-error"</halpin><size>10</size><on_color>"red"</on_color><off_color>"gray"</off_color></led>
+      <label><text>"err"</text></label>
+    </hbox>
+  </labelframe>
+</pyvcp>

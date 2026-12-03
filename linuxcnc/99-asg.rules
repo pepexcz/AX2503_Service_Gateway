@@ -1,0 +1,4 @@
+# ASG: stable names for the two CDC ports (interface 00 = ASCII service, 02 = telemetry).
+# VID/PID are placeholders (see firmware/src/usb_descriptors.c).
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="4a53", ENV{ID_USB_INTERFACE_NUM}=="00", SYMLINK+="asg-service", GROUP="dialout", MODE="0660", ENV{ID_MM_DEVICE_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="4a53", ENV{ID_USB_INTERFACE_NUM}=="02", SYMLINK+="asg-telemetry", GROUP="dialout", MODE="0660", ENV{ID_MM_DEVICE_IGNORE}="1"

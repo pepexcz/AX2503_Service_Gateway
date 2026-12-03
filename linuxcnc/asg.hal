@@ -1,0 +1,11 @@
+# ASG diagnostics - include from your .hal file:  source asg.hal
+# All asg.* pins are OUTPUTS for display only. Do NOT connect them to
+# motion.enable, amp-fault-in, estop or any other control chain.
+loadusr -Wn asg python3 /usr/share/asg/linuxcnc/asg_hal.py --mgmt /dev/asg-telemetry
+
+# Optional display signals (examples, not wired to the control chain):
+net asg-comm-ok         asg.comm-ok
+net asg-all-ready       asg.all-drives-ready
+net asg-drive5-active   asg.drive5.active
+net asg-drive5-ready    asg.drive5.ready
+net asg-drive5-errors   asg.drive5.has-errors
