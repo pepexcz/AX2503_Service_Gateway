@@ -33,10 +33,10 @@ void Gateway::init()
 
     gpio_init(PIN_ENABLE);
     gpio_set_dir(PIN_ENABLE, GPIO_IN);
-    gpio_disable_pulls(PIN_ENABLE);
+    gpio_pull_down(PIN_ENABLE);  // unconnected input = no enable
     gpio_init(PIN_RESET);
     gpio_set_dir(PIN_RESET, GPIO_IN);
-    gpio_disable_pulls(PIN_RESET);
+    gpio_pull_down(PIN_RESET);
 
     // The current level at boot is the baseline: no edge, hence no unsolicited EN/DIS/RESET.
     uint32_t t = now_ms_u();

@@ -1,5 +1,6 @@
 #include "gateway.h"
 #include "tusb.h"
+#include "pico/bootrom.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -182,6 +183,15 @@ static void handle(const char *l)
         snprintf(x, sizeof x, "\"fw\":\"%s\",\"proto\":%d,\"uptime_ms\":%lu", ASG_VERSION, ASG_PROTO_VERSION,
                  (unsigned long)now_ms_u());
         respond(id, true, x);
+    }
+    else if (!strcmp(cmd, "bootloader"))
+    {
+        // Firmware update only: reboot into the BOOTSEL USB mass storage. Drives are not touched.
+        respond(id, true, "\"rebooting\":\"bootsel\"");
+        uint32_t t0 = now_ms_u();
+        while (now_ms_u() - t0 < 150)
+            tud_task();
+        reset_usb_boot(0, 0);
     }
     else if (!strcmp(cmd, "status"))
     {
